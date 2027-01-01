@@ -49,7 +49,16 @@ $spark-category-accents: (
     7: (#772583, #772583, #f2e5f3),
     8: (#006341, #006341, #e3f0ea),
     9: (#007377, #007377, #e0f1f2),
-    13: (#FFD100, #6B5600, #fff9db)
+    13: (#FFD100, #6B5600, #fff9db),
+    14: (#00629B, #00629B, #e6f0f6),
+    27: (#002855, #002855, #e6eaf0),
+    32: (#E87722, #B45309, #fcefe3),
+    34: (#772583, #772583, #f2e5f3),
+    35: (#007377, #007377, #e0f1f2),
+    36: (#00B5E2, #006E85, #e0f5fb),
+    37: (#BA0C2F, #BA0C2F, #f9e5ea),
+    38: (#981D97, #981D97, #f3e6f3),
+    39: (#009CA6, #007377, #e0f2f4)
 );
 
 @each $uid, $values in $spark-category-accents {
@@ -314,23 +323,50 @@ $spark-category-accents: (
     }
 }
 
-// 7. News lead + compact list layout
+// 7. News badge, detail view & lead + compact list layout
+.spark-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background-color: var(--spark-accent-soft, var(--bs-secondary-bg));
+    color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-secondary-color)));
+}
+
+.spark-news-detail {
+    .spark-news-detail-media {
+        max-height: 520px;
+        width: auto;
+        max-width: 100%;
+    }
+
+    .spark-news-detail-body {
+        font-size: 1.03rem;
+        line-height: 1.65;
+
+        p,
+        ul,
+        ol {
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.35rem;
+        }
+    }
+
+    .spark-news-share-link:hover {
+        color: var(--bs-primary) !important;
+    }
+}
+
 .spark-news-lead {
     --spark-accent-color: var(--bs-primary);
     --spark-accent-soft: var(--bs-primary-bg-subtle);
-
-    .spark-badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.35rem 0.6rem;
-        font-size: 0.72rem;
-        font-weight: 700;
-        line-height: 1.2;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        background-color: var(--spark-accent-soft, var(--bs-primary-bg-subtle));
-        color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
-    }
 
     .spark-news-lead-slides {
         display: grid;
@@ -573,12 +609,7 @@ $spark-category-accents: (
 
 [data-site-theme="high-contrast"] {
     [class*="spark-accent-"],
-    .spark-cat-2,
-    .spark-cat-4,
-    .spark-cat-7,
-    .spark-cat-8,
-    .spark-cat-9,
-    .spark-cat-13 {
+    [class*="spark-cat-"] {
         --spark-accent-base: #000;
         --spark-accent-ink: #000;
         --spark-accent-color: #000;
