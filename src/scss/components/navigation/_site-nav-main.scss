@@ -91,6 +91,24 @@
                 color: var(--bs-primary);
                 background-color: var(--bs-tertiary-bg);
             }
+
+            &.dropdown-item {
+                border-radius: 0;
+                border-left: 3px solid transparent;
+
+                &.active {
+                    background-color: transparent;
+                    color: var(--bs-primary);
+                    font-weight: $site-theme-font-weight-semibold;
+                    border-left-color: var(--bs-primary);
+
+                    &:hover,
+                    &:focus {
+                        background-color: var(--bs-tertiary-bg);
+                        color: var(--bs-primary);
+                    }
+                }
+            }
         }
     }
 

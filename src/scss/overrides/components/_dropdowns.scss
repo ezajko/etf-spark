@@ -13,9 +13,10 @@
     // Item Styling
     .dropdown-item {
         padding: 0.5rem 1.25rem;
+        border-left: 3px solid transparent;
         font-weight: 400;
         color: var(--bs-body-color);
-        transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+        transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out, border-color 0.15s ease-in-out;
 
         &:hover,
         &:focus {
@@ -23,10 +24,23 @@
             color: var(--site-theme-color);
         }
 
-        &.active,
+        &.active {
+            background-color: transparent;
+            color: var(--bs-primary);
+            font-weight: 600;
+            border-left-color: var(--bs-primary);
+
+            &:hover,
+            &:focus {
+                background-color: rgba(var(--site-theme-color-rgb), 0.08);
+                color: var(--bs-primary);
+                border-left-color: var(--bs-primary);
+            }
+        }
+
         &:active {
-            background-color: var(--site-theme-fill);
-            color: #fff;
+            background-color: rgba(var(--site-theme-color-rgb), 0.12);
+            color: var(--bs-primary);
         }
 
         i,
@@ -68,9 +82,22 @@
             color: #fff;
         }
 
-        &.active,
+        &.active {
+            background-color: transparent;
+            color: #fff;
+            font-weight: 600;
+            border-left-color: var(--bs-primary);
+
+            &:hover,
+            &:focus {
+                background-color: rgba(255, 255, 255, 0.08);
+                color: #fff;
+                border-left-color: var(--bs-primary);
+            }
+        }
+
         &:active {
-            background-color: var(--site-theme-fill);
+            background-color: rgba(255, 255, 255, 0.14);
             color: #fff;
         }
     }
