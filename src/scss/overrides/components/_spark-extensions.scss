@@ -58,7 +58,9 @@ $spark-category-accents: (
     36: (#00B5E2, #006E85, #e0f5fb),
     37: (#BA0C2F, #BA0C2F, #f9e5ea),
     38: (#981D97, #981D97, #f3e6f3),
-    39: (#009CA6, #007377, #e0f2f4)
+    39: (#009CA6, #007377, #e0f2f4),
+    59: (#E87722, #B45309, #fcefe3),
+    60: (#006341, #006341, #e3f0ea)
 );
 
 @each $uid, $values in $spark-category-accents {
