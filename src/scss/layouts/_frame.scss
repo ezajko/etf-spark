@@ -90,3 +90,13 @@ $frame-margin-y: 1.5rem !default;
     color: var(--bs-white);
     --bs-heading-color: var(--bs-white);
 }
+
+// Reduce stacked vertical padding between default content frames inside main content columns
+.content-slot .frame.frame-background-default:not(.frame-size-small):not(.frame-size-large):not(.frame-size-none) {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+
+    &:first-child {
+        padding-top: 0;
+    }
+}
